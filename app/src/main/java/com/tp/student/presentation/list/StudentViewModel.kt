@@ -27,7 +27,7 @@ class StudentViewModel @Inject constructor(
 				// 1. Cập nhật State để lưu học sinh được chọn
 				setState { copy(selectedStudent = intent.student) }
 				// 2. Phát Effect để điều hướng
-				setEffect { StudentEffect.NavigateToDetail }
+				setEffect { StudentEffect.List.NavigateToDetail }
 
 				// 3. Phát Effect để Tracking với ID của học sinh
 				setEffect {
@@ -35,6 +35,17 @@ class StudentViewModel @Inject constructor(
 						AnalyticsEvent.Student.ClickDetail(intent.student.id)
 					)
 				}
+			}
+
+			is StudentIntent.Detail.InitDetail -> {
+				setEffect {
+					StudentEffect.TrackEvent(AnalyticsEvent.Student.OpenDetail)
+				}
+			}
+
+			// Xử lý khi nhận được Intent đóng màn hình từ Detail
+			is StudentIntent.Detail.CloseDetail -> { // Cần thêm CloseScreen vào StudentIntent.Detail nếu chưa có
+				setEffect { StudentEffect.TrackEvent(AnalyticsEvent.Student.CloseDetail) }
 			}
 		}
 	}

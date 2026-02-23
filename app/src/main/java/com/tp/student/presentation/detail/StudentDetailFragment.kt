@@ -1,5 +1,6 @@
 package com.tp.student.presentation.detail
 
+import androidx.activity.addCallback
 import androidx.fragment.app.activityViewModels
 import by.kirich1409.viewbindingdelegate.viewBinding
 import com.tp.student.R
@@ -18,6 +19,22 @@ class StudentDetailFragment : BaseFragment<FragmentStudentDetailBinding, Student
 	override val binding by viewBinding(FragmentStudentDetailBinding::bind)
 	override val viewModel: StudentViewModel by activityViewModels()
 
+
+	override fun initView() {
+		super.initView()
+		// Gửi Intent thông báo màn hình đã được khởi tạo
+		viewModel.postIntent(StudentIntent.Detail.InitDetail)
+
+		requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner) {
+			// 1. Gửi Intent yêu cầu tracking đóng màn hình
+			viewModel.postIntent(StudentIntent.Detail.CloseDetail)
+
+			// 2. Thực hiện back như bình thường
+			isEnabled = false // Tắt callback này để nút back hoạt động tự nhiên
+			requireActivity().onBackPressedDispatcher.onBackPressed()
+		}
+	}
+
 	override fun render(state: StudentState) {
 		state.selectedStudent?.let {
 			binding.tvDetailName.text = "Họ Tên: ${it.name}"
@@ -27,6 +44,11 @@ class StudentDetailFragment : BaseFragment<FragmentStudentDetailBinding, Student
 	}
 
 	override fun handlerEffect(effect: StudentEffect) {
-		// Màn detail có thể không cần xử lý effect nào cả
+		when (effect) {
+			is StudentEffect.TrackEvent -> trackEvent(effect.event)
+			is StudentEffect.ShowToast -> { /* Xử lý toast nếu cần */ }
+			// Hoàn toàn không cần quan tâm StudentEffect.List.NavigateToDetail nữa
+			else -> {}
+		}
 	}
 }

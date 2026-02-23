@@ -62,7 +62,7 @@ class StudentListFragment :
 				Toast.LENGTH_SHORT
 			).show()
 
-			is StudentEffect.NavigateToDetail -> {
+			is StudentEffect.List.NavigateToDetail -> {
 				val currentFrag = parentFragmentManager.findFragmentByTag("StudentDetailFragment")
 
 				if (currentFrag == null) {
@@ -77,6 +77,8 @@ class StudentListFragment :
 				// Gọi hàm track() đã được định nghĩa ở Base để đẩy sang AnalyticsManager
 				trackEvent(effect.event)
 			}
+
+			else -> {} // Bỏ qua an toàn các effect của màn Detail
 		}
 	}
 

@@ -15,11 +15,25 @@ data class StudentState(
 sealed class StudentIntent : UiIntent {
 	object FetchStudents : StudentIntent()
 	data class SelectStudent(val student: Student) : StudentIntent()
+
+	// Nhóm Intent dành riêng cho màn Detail
+	sealed class Detail : StudentIntent() {
+		object InitDetail : Detail() // Thông báo màn detail đã mở
+		object CloseDetail: Detail()
+	}
 }
 
 sealed class StudentEffect : UiEffect {
 	data class ShowToast(val message: String) : StudentEffect()
-	object NavigateToDetail : StudentEffect()
-
 	data class TrackEvent(val event: AnalyticsEvent): StudentEffect()
+
+	// Nhóm chỉ dành cho màn hình Danh sách
+	sealed class List : StudentEffect() {
+		object NavigateToDetail : List()
+	}
+
+	// Nhóm chỉ dành cho màn hình Chi tiết (nếu có sau này)
+	sealed class Detail : StudentEffect() {
+		object CloseScreen : Detail()
+	}
 }
