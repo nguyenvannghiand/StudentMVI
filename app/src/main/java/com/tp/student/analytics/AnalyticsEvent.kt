@@ -16,8 +16,19 @@ sealed interface AnalyticsEvent {
         object RefreshList : Student("student_list_refreshed")
 
         data class ClickDetail(val studentId: Int) : Student(
-            name = "open_student_detail",
+            name = "click_student_detail",
             params = mapOf("id" to studentId)
+        )
+
+        object OpenDetail : Student(
+            name = "open_detail",
+            params = emptyMap()
+        )
+
+        // Sự kiện khi đóng màn hình Detail
+        object CloseDetail : Student(
+            name = "close_student_detail",
+            params = emptyMap()
         )
     }
 
