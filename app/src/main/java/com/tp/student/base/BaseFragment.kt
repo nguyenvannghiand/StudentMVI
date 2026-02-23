@@ -8,11 +8,18 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewbinding.ViewBinding
+import com.tp.student.analytics.AnalyticsEvent
+import com.tp.student.analytics.AnalyticsManager
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 abstract class BaseFragment<VB : ViewBinding, S : UiState, I : UiIntent, E : UiEffect, VM : BaseViewModel<S, I, E>>(
 	@LayoutRes layoutId: Int
 ) : Fragment(layoutId) {
+
+	@Inject
+	lateinit var analyticsManager: AnalyticsManager
+
 	protected abstract val binding: VB
 	protected abstract val viewModel: VM
 
@@ -38,5 +45,9 @@ abstract class BaseFragment<VB : ViewBinding, S : UiState, I : UiIntent, E : UiE
 
 	protected abstract fun handlerEffect(effect: E)
 	protected open fun initView() {}
+
+	protected fun trackEvent(event: AnalyticsEvent) {
+		analyticsManager.track(event)
+	}
 
 }

@@ -72,6 +72,11 @@ class StudentListFragment :
 						.commit()
 				}
 			}
+
+			is StudentEffect.TrackEvent -> {
+				// Gọi hàm track() đã được định nghĩa ở Base để đẩy sang AnalyticsManager
+				trackEvent(effect.event)
+			}
 		}
 	}
 

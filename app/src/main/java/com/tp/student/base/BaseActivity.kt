@@ -7,11 +7,17 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewbinding.ViewBinding
+import com.tp.student.analytics.AnalyticsEvent
+import com.tp.student.analytics.AnalyticsManager
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 abstract class BaseActivity<VB : ViewBinding, S : UiState, I : UiIntent, E : UiEffect, VM : BaseViewModel<S, I, E>>(
 	private val inflate: (LayoutInflater) -> VB,
 ) : AppCompatActivity() {
+
+	@Inject
+	lateinit var analyticsManager: AnalyticsManager
 	protected lateinit var binding: VB
 	protected abstract val viewModel: VM
 
@@ -37,5 +43,9 @@ abstract class BaseActivity<VB : ViewBinding, S : UiState, I : UiIntent, E : UiE
 	protected abstract fun render(state: S)
 	protected abstract fun handleEffect(effect: E)
 	protected open fun initViews() {}
+
+	protected fun trackEvent(event: AnalyticsEvent) {
+		analyticsManager.track(event)
+	}
 
 }

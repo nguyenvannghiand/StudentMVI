@@ -1,6 +1,7 @@
 package com.tp.student.presentation.list
 
 import androidx.lifecycle.viewModelScope
+import com.tp.student.analytics.AnalyticsEvent
 import com.tp.student.base.BaseViewModel
 import com.tp.student.base.Resource
 import com.tp.student.presentation.mvi.StudentEffect
@@ -23,8 +24,17 @@ class StudentViewModel @Inject constructor(
 		when (intent) {
 			is StudentIntent.FetchStudents -> fetchStudents()
 			is StudentIntent.SelectStudent -> {
+				// 1. Cập nhật State để lưu học sinh được chọn
 				setState { copy(selectedStudent = intent.student) }
+				// 2. Phát Effect để điều hướng
 				setEffect { StudentEffect.NavigateToDetail }
+
+				// 3. Phát Effect để Tracking với ID của học sinh
+				setEffect {
+					StudentEffect.TrackEvent(
+						AnalyticsEvent.Student.ClickDetail(intent.student.id)
+					)
+				}
 			}
 		}
 	}

@@ -1,5 +1,6 @@
 package com.tp.student.presentation.mvi
 
+import com.tp.student.analytics.AnalyticsEvent
 import com.tp.student.base.Student
 import com.tp.student.base.UiEffect
 import com.tp.student.base.UiIntent
@@ -19,4 +20,6 @@ sealed class StudentIntent : UiIntent {
 sealed class StudentEffect : UiEffect {
 	data class ShowToast(val message: String) : StudentEffect()
 	object NavigateToDetail : StudentEffect()
+
+	data class TrackEvent(val event: AnalyticsEvent): StudentEffect()
 }
