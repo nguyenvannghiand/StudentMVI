@@ -9,10 +9,6 @@ class AnalyticsManagerImpl @Inject constructor(): AnalyticsManager{
         println("AnalyticsLog [${event.name}]: ${event.params}")
 
         when(event) {
-            is AnalyticsEvent.User -> {
-                sendToFirebase(event.name, event.params)
-                sendToInternalServer(event.name, event.params)
-            }
 
             is AnalyticsEvent.Student -> {
                 sendToFirebase(event.name, event.params)
